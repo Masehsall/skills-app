@@ -18,7 +18,7 @@ function App() {
     <div>
       <h1>My Skills</h1>
       <SkillForm onSkillsChange={setSkills} />
-      <SkillList skills={skills} />
+      <SkillList skills={skills} onSkillsChange={setSkills} />
     </div>
   );
 }

@@ -1,8 +1,20 @@
-function SkillList({ skills }) {
+function SkillList({ skills, onSkillsChange }) {
+  async function deleteSkill(id) {
+    const response = await fetch(`/api/skills/${id}`, { method: "DELETE" });
+
+    if (response.ok) {
+      const data = await response.json();
+      onSkillsChange(data);
+    }
+  }
+
   return (
     <ul>
-      {skills.map((skill, index) => (
-        <li key={index}>{skill}</li>
+      {skills.map((skill) => (
+        <li key={skill.id}>
+          {skill.name}{" "}
+          <button onClick={() => deleteSkill(skill.id)}>✕</button>
+        </li>
       ))}
     </ul>
   );
